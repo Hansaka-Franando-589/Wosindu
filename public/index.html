@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seenu MD | Premium WhatsApp Bot Portfolio</title>
+    <!-- Modern Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary: #d896ff;
+            --primary-dark: #a03cdd;
+            --primary-gradient: linear-gradient(135deg, #a03cdd 0%, #7b2cbf 100%);
+            --bg-dark: #0f0518;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-main: #ffffff;
+            --text-muted: #a782c3;
+            --border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Background */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(160, 60, 221, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -200px;
+            right: -200px;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(123, 44, 191, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+            animation: float 12s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            background: rgba(15, 5, 24, 0.7);
+            border-bottom: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(216, 150, 255, 0.5);
+        }
+
+        .btn-outline {
+            padding: 10px 24px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(216, 150, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 8% 60px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(216, 150, 255, 0.1);
+            border: 1px solid rgba(216, 150, 255, 0.2);
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A0A0A0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #d896ff 0%, #7b2cbf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 16px 36px;
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(160, 60, 221, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(160, 60, 221, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 16px 36px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 8%;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(216, 150, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: rgba(160, 60, 221, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: 0.4s;
+        }
+
+        .feature-card:hover .icon-box {
+            background: var(--primary-gradient);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Bot Connection Setup (Original UI adapted) */
+        .setup-section {
+            padding: 120px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .app-header h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .app-tabs {
+            display: flex;
+            margin: 30px 0;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .app-tab {
+            flex: 1;
+            padding: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .app-tab.active,
+        .app-tab:hover {
+            background: rgba(216, 150, 255, 0.15);
+            color: #fff;
+        }
+
+        .app-panel {
+            display: none;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+            animation: fadeUp 0.4s ease;
+        }
+
+        .app-panel.active {
+            display: block;
+        }
+
+        .app-input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .app-input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(216, 150, 255, 0.15);
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+            box-shadow: 0 5px 20px rgba(160, 60, 221, 0.3);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(160, 60, 221, 0.5);
+        }
+
+        .qr-wrapper {
+            margin-top: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 16px;
+            display: inline-block;
+        }
+
+        .qr-wrapper img {
+            width: 220px;
+            border-radius: 8px;
+        }
+
+        .pairing-disp {
+            font-size: 38px;
+            letter-spacing: 8px;
+            font-weight: 800;
+            color: #fff;
+            margin: 25px 0;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--primary);
+            text-shadow: 0 0 15px rgba(216, 150, 255, 0.6);
+        }
+
+        .app-logs {
+            text-align: left;
+            background: rgba(10, 5, 20, 0.8);
+            padding: 20px;
+            border-radius: 16px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #bbfca3;
+            border: 1px solid var(--border);
+            line-height: 1.6;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .app-logs::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .app-logs::-webkit-scrollbar-thumb {
+            background: rgba(216, 150, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        /* Creator / About Section */
+        .creator {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .creator-info {
+            max-width: 500px;
+        }
+
+        .creator-info h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .creator-info p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .author-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .author-tag i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .author-tag div h4 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .author-tag div p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: var(--primary);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            margin-left: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .socials a:hover {
+            background: var(--primary-gradient);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .creator {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .author-tag {
+                width: 100%;
+                justify-content: center;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .app-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient Backgrounds -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-robot"></i> Seenu MD
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#setup">Connect Bot</a>
+            <a href="#about">About Creator</a>
+        </div>
+        <a href="#setup" class="nav-links btn-outline">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-star"></i> V2.0 Premium Upgrade</div>
+            <h1>Next Generation<br><span>WhatsApp Automation</span></h1>
+            <p>Seenu MD is a powerful, reliable, and premium WhatsApp bot designed to automate your interactions.
+                Featuring auto voice replies, extreme uptime, and secure MEGA cloud session management.</p>
+            <div class="hero-btns">
+                <a href="#setup" class="btn-primary"><i class="fa-solid fa-link"></i> Connect Device Now</a>
+                <a href="#features" class="btn-secondary">Explore Features <i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose <span>Seenu MD?</span></h2>
+            <p>Built with enterprise-grade architecture for maximum reliability and speed.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-microphone-slash"></i></div>
+                <h3>Auto Call Reject & Reply</h3>
+                <p>Never get disturbed by unexpected WhatsApp calls. The bot instantly rejects incoming calls and sends
+                    a custom premium voice note to the caller automatically.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>Secure MEGA Storage</h3>
+                <p>Your WhatsApp authentication sessions are safely encrypted and uploaded directly to MEGA cloud.
+                    Simply copy your Session ID to reconnect instantly forever.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-server"></i></div>
+                <h3>Anti-Ban & Crash Proof</h3>
+                <p>Using the latest Baileys library paired with Mac OS Safari signatures, the bot avoids 405 rate limits
+                    and connection bans, ensuring 99.9% uptime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connection Setup Section (Functional Area) -->
+    <section class="setup-section" id="setup">
+        <div class="section-header">
+            <h2>Link Your <span>WhatsApp</span></h2>
+            <p>Initialize your session securely via QR Code or Phone Pairing Code</p>
+        </div>
+
+        <div class="app-container">
+            <div class="app-header">
+                <h3>Bot Terminal</h3>
+            </div>
+
+            <div class="app-tabs">
+                <div class="app-tab active" onclick="switchAppTab('qr')">QR Scan</div>
+                <div class="app-tab" onclick="switchAppTab('phone')">OTP Link</div>
+                <div class="app-tab" onclick="switchAppTab('session')">Session ID</div>
+            </div>
+
+            <!-- QR Code Section -->
+            <div id="qr" class="app-panel active">
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Generates a secure QR pattern
+                    to scan via Linked Devices.</p>
+                <button class="btn-action" onclick="startQR()">Generate QR Code</button>
+                <div id="qrBox" class="qr-wrapper" style="display:none;">
+                    <img id="qrImage" src="" alt="QR Code">
+                </div>
+            </div>
+
+            <!-- Phone Number (OTP) Section -->
+            <div id="phone" class="app-panel">
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Link via OTP if you don't
+                    have a secondary scanner.</p>
+                <input type="text" class="app-input" id="phoneNumber" placeholder="Ex: 94742053080 (Without +)" />
+                <button class="btn-action" onclick="startPairing()">Get Pairing Code</button>
+                <div id="pairingCodeDisplay" class="pairing-disp" style="display:none;"></div>
+            </div>
+
+            <!-- Session ID Section -->
+            <div id="session" class="app-panel">
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Already have a MEGA Session
+                    ID? Connect instantly.</p>
+                <input type="text" class="app-input" id="sessionIdInput" placeholder="Ex: SeenuMD~Ab1cD2eF3gH-..." />
+                <button class="btn-action" onclick="resumeSession()">Connect Automatically</button>
+            </div>
+
+            <!-- Logs Box -->
+            <div class="app-logs" id="logsBox">
+                🚀 [System] Seenu MD Core initialized. Waiting for user action...
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section class="creator" id="about">
+        <div class="creator-info">
+            <h2>Meet the <span>Creator</span></h2>
+            <p>I am a passionate Full-Stack Developer and Software Engineer who loves building automation tools. Seenu
+                MD was crafted from scratch to provide a flawless, aesthetic, and functional WhatsApp bot experience for
+                continuous use.</p>
+            <p>Every element from the socket architecture to this glassmorphic frontend was built with care and an eye
+                for premium details.</p>
+            <br>
+            <div class="author-tag">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <div>
+                    <h4>Hansaka Fernando</h4>
+                    <p>Lead Developer & Designer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fa-solid fa-robot"></i> Seenu MD
+        </div>
+        <div class="copyright">
+            &copy; 2026 All Rights Reserved By Hansaka Fernando.
+        </div>
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <!-- Socket.IO logic -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        function logMessage(msg) {
+            const logsBox = document.getElementById('logsBox');
+            // Format time accurately
+            const time = new Date().toLocaleTimeString([], { hour12: false });
+            logsBox.innerHTML += `<br>[${time}] ${msg}`;
+            logsBox.scrollTop = logsBox.scrollHeight;
+        }
+
+        socket.on('log', (data) => logMessage(data));
+
+        socket.on('qr', (url) => {
+            document.getElementById('qrBox').style.display = 'inline-block';
+            document.getElementById('qrImage').src = url;
+            logMessage('➡️ QR Code ready! Please scan using WhatsApp linked devices.');
+        });
+
+        socket.on('pairing_code', (code) => {
+            document.getElementById('pairingCodeDisplay').style.display = 'block';
+            document.getElementById('pairingCodeDisplay').innerText = code;
+            logMessage('➡️ Pairing code received! Enter this code in your WhatsApp linked devices notification.');
+        });
+
+        socket.on('connected', (sessionId) => {
+            document.getElementById('qrBox').style.display = 'none';
+            document.getElementById('pairingCodeDisplay').style.display = 'none';
+            logMessage('✅ BOT SUCCESSFULLY CONNECTED! Enjoy features.');
+        });
+
+        // Tab Interface Logic
+        function switchAppTab(tabId) {
+            document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+
+            // Hide previous visual elements when switching
+            document.getElementById('qrBox').style.display = 'none';
+            document.getElementById('pairingCodeDisplay').style.display = 'none';
+        }
+
+        // Web Actions
+        function startQR() {
+            document.getElementById('qrBox').style.display = 'none';
+            logMessage('Requesting new premium QR Code...');
+            socket.emit('start_qr');
+        }
+
+        function startPairing() {
+            const phone = document.getElementById('phoneNumber').value.trim();
+            if (!phone) {
+                alert('Please enter a valid phone number with country code (e.g. 947...)');
+                return;
+            }
+            document.getElementById('pairingCodeDisplay').style.display = 'none';
+            logMessage(`Requesting Pairing code via Baileys API for ${phone}...`);
+            socket.emit('start_pairing', phone);
+        }
+
+        function resumeSession() {
+            const sessionId = document.getElementById('sessionIdInput').value.trim();
+            if (!sessionId) {
+                alert('Please enter your Session ID!');
+                return;
+            }
+            logMessage(`Validating Session ID format...`);
+            socket.emit('resume_session', sessionId);
+        }
+    </script>
+</body>
+
+</html>
